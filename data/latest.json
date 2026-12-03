@@ -1,0 +1,45 @@
+{
+  "daily": {
+    "mode": "daily",
+    "source": "alpaca",
+    "ranAt": "2026-12-03T21:35:36.915Z",
+    "nyDate": "2026-12-03",
+    "results": {
+      "scans": {
+        "ok": true,
+        "date": "2026-12-03",
+        "scanned": 955,
+        "file": "scans/2026-12-03.json",
+        "seconds": 6
+      },
+      "etf_scans": {
+        "ok": true,
+        "date": "2026-12-03",
+        "scanned": 18,
+        "file": "etf_scans/2026-12-03.json",
+        "seconds": 0
+      },
+      "sid_scans": {
+        "ok": true,
+        "date": "2026-12-03",
+        "scanned": 20,
+        "file": "sid_scans/2026-12-03.json",
+        "seconds": 0
+      },
+      "sean_scans": {
+        "ok": true,
+        "date": "2026-12-03",
+        "scanned": 951,
+        "file": "sean_scans/2026-12-03.json",
+        "seconds": 9
+      },
+      "ob_scans": {
+        "ok": true,
+        "date": "2026-12-03",
+        "scanned": 951,
+        "file": "ob_scans/2026-12-03.json",
+        "seconds": 6
+      }
+    }
+  }
+}
