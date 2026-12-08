@@ -56,8 +56,8 @@
   "weekly": {
     "mode": "weekly",
     "source": "alpaca",
-    "ranAt": "2026-12-04T21:45:23.550Z",
-    "nyDate": "2026-12-04",
+    "ranAt": "2026-12-08T23:06:09.842Z",
+    "nyDate": "2026-12-08",
     "results": {
       "weekly_scans": {
         "ok": true,
