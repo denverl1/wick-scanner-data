@@ -2,42 +2,68 @@
   "daily": {
     "mode": "daily",
     "source": "alpaca",
-    "ranAt": "2026-12-03T21:35:36.915Z",
-    "nyDate": "2026-12-03",
+    "ranAt": "2026-12-08T23:04:15.717Z",
+    "nyDate": "2026-12-08",
     "results": {
       "scans": {
         "ok": true,
-        "date": "2026-12-03",
+        "date": "2026-12-08",
         "scanned": 955,
-        "file": "scans/2026-12-03.json",
+        "file": "scans/2026-12-08.json",
         "seconds": 6
       },
       "etf_scans": {
         "ok": true,
-        "date": "2026-12-03",
+        "date": "2026-12-08",
         "scanned": 18,
-        "file": "etf_scans/2026-12-03.json",
+        "file": "etf_scans/2026-12-08.json",
         "seconds": 0
       },
       "sid_scans": {
         "ok": true,
-        "date": "2026-12-03",
+        "date": "2026-12-08",
         "scanned": 20,
-        "file": "sid_scans/2026-12-03.json",
+        "file": "sid_scans/2026-12-08.json",
         "seconds": 0
       },
       "sean_scans": {
         "ok": true,
-        "date": "2026-12-03",
-        "scanned": 951,
-        "file": "sean_scans/2026-12-03.json",
+        "date": "2026-12-08",
+        "scanned": 950,
+        "file": "sean_scans/2026-12-08.json",
         "seconds": 9
       },
       "ob_scans": {
         "ok": true,
-        "date": "2026-12-03",
-        "scanned": 951,
-        "file": "ob_scans/2026-12-03.json",
+        "date": "2026-12-08",
+        "scanned": 950,
+        "file": "ob_scans/2026-12-08.json",
+        "seconds": 6
+      },
+      "pb_daily": {
+        "ok": true,
+        "date": "2026-12-08",
+        "scanned": 960,
+        "rows": 191,
+        "file": "pb_scans/2026-12-08.json"
+      },
+      "pb_weekly": {
+        "ok": false,
+        "error": "Command failed: /usr/bin/node /opt/wick-scanner/pb_scan.mjs 3 weekly"
+      }
+    }
+  },
+  "weekly": {
+    "mode": "weekly",
+    "source": "alpaca",
+    "ranAt": "2026-12-04T21:45:23.550Z",
+    "nyDate": "2026-12-04",
+    "results": {
+      "weekly_scans": {
+        "ok": true,
+        "date": "2026-12-04",
+        "scanned": 955,
+        "file": "weekly_scans/2026-12-04.json",
         "seconds": 6
       }
     }

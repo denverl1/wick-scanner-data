@@ -1,0 +1,40 @@
+{
+  "updatedAt": "2026-12-08T23:05:51.164Z",
+  "scans": [
+    "scans/2026-12-08.json",
+    "scans/2026-12-07.json",
+    "scans/2026-12-04.json",
+    "scans/2026-12-03.json"
+  ],
+  "etf_scans": [
+    "etf_scans/2026-12-08.json",
+    "etf_scans/2026-12-07.json",
+    "etf_scans/2026-12-04.json",
+    "etf_scans/2026-12-03.json"
+  ],
+  "sid_scans": [
+    "sid_scans/2026-12-08.json",
+    "sid_scans/2026-12-07.json",
+    "sid_scans/2026-12-04.json",
+    "sid_scans/2026-12-03.json"
+  ],
+  "sean_scans": [
+    "sean_scans/2026-12-08.json",
+    "sean_scans/2026-12-07.json",
+    "sean_scans/2026-12-04.json",
+    "sean_scans/2026-12-03.json"
+  ],
+  "ob_scans": [
+    "ob_scans/2026-12-08.json",
+    "ob_scans/2026-12-07.json",
+    "ob_scans/2026-12-04.json",
+    "ob_scans/2026-12-03.json"
+  ],
+  "weekly_scans": [
+    "weekly_scans/2026-12-04.json"
+  ],
+  "pb_scans": [
+    "pb_scans/2026-12-08.json",
+    "pb_scans/2026-12-08-weekly.json"
+  ]
+}

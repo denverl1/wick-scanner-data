@@ -159,6 +159,20 @@ for (const job of JOBS[mode]) {
   console.log(job.collection, JSON.stringify(summary.results[job.collection]));
 }
 
+// PB EMA 200 proximity scans (daily and weekly cloud) ride along with the daily run.
+if (mode === 'daily') {
+  for (const tf of ['daily', 'weekly']) {
+    try {
+      execFileSync(process.execPath, [path.join(HERE, 'pb_scan.mjs'), '3', tf], { cwd: HERE, stdio: 'ignore', timeout: 15 * 60 * 1000, env: { ...process.env, DATA_DIR } });
+      const dir = path.join(DATA_DIR, 'pb_scans');
+      const f = fs.readdirSync(dir).filter(x => x.endsWith(tf === 'weekly' ? '-weekly.json' : '.json') && (tf === 'weekly' || !x.endsWith('-weekly.json'))).sort().pop();
+      const doc = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+      summary.results[tf === 'weekly' ? 'pb_weekly' : 'pb_daily'] = { ok: true, date: doc.date, scanned: doc.scanned, rows: doc.rows.length, file: 'pb_scans/' + f };
+    } catch (e) { summary.results[tf === 'weekly' ? 'pb_weekly' : 'pb_daily'] = { ok: false, error: String(e.message || e).slice(0, 200) }; }
+    console.log('pb_' + tf, JSON.stringify(summary.results[tf === 'weekly' ? 'pb_weekly' : 'pb_daily']));
+  }
+}
+
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const latestPath = path.join(DATA_DIR, 'latest.json');
 let latest = {};
@@ -166,12 +180,23 @@ try { latest = JSON.parse(fs.readFileSync(latestPath, 'utf8')); } catch {}
 latest[mode] = summary;
 fs.writeFileSync(latestPath, JSON.stringify(latest, null, 2));
 
+// manifest.json: newest files per collection, which the Wick Scanner page loads.
+const manifest = { updatedAt: new Date().toISOString() };
+for (const c of ['scans', 'etf_scans', 'sid_scans', 'sean_scans', 'ob_scans', 'weekly_scans']) {
+  try { manifest[c] = fs.readdirSync(path.join(DATA_DIR, c)).filter(x => x.endsWith('.json')).sort().reverse().slice(0, 10).map(x => `${c}/${x}`); } catch { manifest[c] = []; }
+}
+try {
+  const all = fs.readdirSync(path.join(DATA_DIR, 'pb_scans')).filter(x => x.endsWith('.json')).sort().reverse();
+  manifest.pb_scans = [...all.filter(x => !x.endsWith('-weekly.json')).slice(0, 10), ...all.filter(x => x.endsWith('-weekly.json')).slice(0, 10)].map(x => `pb_scans/${x}`);
+} catch { manifest.pb_scans = []; }
+fs.writeFileSync(path.join(DATA_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
+
 if (!noPush) {
-  const git = (...a) => execFileSync('git', ['-C', DATA_DIR, ...a], { stdio: 'inherit' });
+  const git = (...a) => execFileSync('git', ['-C', HERE, ...a], { stdio: 'inherit' });
   try {
-    git('pull', '--rebase', '--quiet');
     git('add', '-A');
-    git('commit', '--quiet', '-m', `${mode} scan ${summary.nyDate}`);
+    try { git('commit', '--quiet', '-m', `${mode} scan ${summary.nyDate}`); } catch { /* nothing new */ }
+    git('pull', '--rebase', '--quiet');
     git('push', '--quiet');
   } catch (e) { console.error('git push failed:', e.message); process.exitCode = 1; }
 }
