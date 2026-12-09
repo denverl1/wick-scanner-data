@@ -1,0 +1,99 @@
+{
+  "start": "2020-01-01",
+  "rules": {
+    "minWickPct": 40,
+    "closeZonePct": 60,
+    "minBarsAfterBreak": 3,
+    "skipFirstMinutes": 15,
+    "lastEntryMinute": 930,
+    "slipPerShare": 0.01,
+    "targets": [
+      1,
+      1.5,
+      2,
+      3
+    ]
+  },
+  "results": [
+    {
+      "entryMode": "next-open",
+      "target": 1,
+      "n": 268,
+      "win": 51.9,
+      "avgR": 0.008,
+      "totalR": 2.2,
+      "pf": 1.02,
+      "maxDDR": 15.4
+    },
+    {
+      "entryMode": "next-open",
+      "target": 1.5,
+      "n": 268,
+      "win": 44,
+      "avgR": 0.043,
+      "totalR": 11.6,
+      "pf": 1.08,
+      "maxDDR": 22.2
+    },
+    {
+      "entryMode": "next-open",
+      "target": 2,
+      "n": 268,
+      "win": 34.3,
+      "avgR": -0.055,
+      "totalR": -14.8,
+      "pf": 0.92,
+      "maxDDR": 44.4
+    },
+    {
+      "entryMode": "next-open",
+      "target": 3,
+      "n": 268,
+      "win": 27.6,
+      "avgR": -0.055,
+      "totalR": -14.7,
+      "pf": 0.93,
+      "maxDDR": 46
+    },
+    {
+      "entryMode": "break-of-wick",
+      "target": 1,
+      "n": 197,
+      "win": 48.7,
+      "avgR": -0.06,
+      "totalR": -11.9,
+      "pf": 0.88,
+      "maxDDR": 27
+    },
+    {
+      "entryMode": "break-of-wick",
+      "target": 1.5,
+      "n": 197,
+      "win": 38.1,
+      "avgR": -0.096,
+      "totalR": -18.8,
+      "pf": 0.85,
+      "maxDDR": 39.2
+    },
+    {
+      "entryMode": "break-of-wick",
+      "target": 2,
+      "n": 197,
+      "win": 32,
+      "avgR": -0.111,
+      "totalR": -21.8,
+      "pf": 0.84,
+      "maxDDR": 40.5
+    },
+    {
+      "entryMode": "break-of-wick",
+      "target": 3,
+      "n": 197,
+      "win": 26.4,
+      "avgR": -0.121,
+      "totalR": -23.9,
+      "pf": 0.83,
+      "maxDDR": 49.6
+    }
+  ]
+}

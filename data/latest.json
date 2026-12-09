@@ -2,54 +2,57 @@
   "daily": {
     "mode": "daily",
     "source": "alpaca",
-    "ranAt": "2026-12-08T23:04:15.717Z",
-    "nyDate": "2026-12-08",
+    "ranAt": "2026-12-09T21:35:33.412Z",
+    "nyDate": "2026-12-09",
     "results": {
       "scans": {
         "ok": true,
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "scanned": 955,
-        "file": "scans/2026-12-08.json",
+        "file": "scans/2026-12-09.json",
         "seconds": 6
       },
       "etf_scans": {
         "ok": true,
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "scanned": 18,
-        "file": "etf_scans/2026-12-08.json",
+        "file": "etf_scans/2026-12-09.json",
         "seconds": 0
       },
       "sid_scans": {
         "ok": true,
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "scanned": 20,
-        "file": "sid_scans/2026-12-08.json",
+        "file": "sid_scans/2026-12-09.json",
         "seconds": 0
       },
       "sean_scans": {
         "ok": true,
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "scanned": 950,
-        "file": "sean_scans/2026-12-08.json",
+        "file": "sean_scans/2026-12-09.json",
         "seconds": 9
       },
       "ob_scans": {
         "ok": true,
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "scanned": 950,
-        "file": "ob_scans/2026-12-08.json",
+        "file": "ob_scans/2026-12-09.json",
         "seconds": 6
       },
       "pb_daily": {
         "ok": true,
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "scanned": 960,
-        "rows": 191,
-        "file": "pb_scans/2026-12-08.json"
+        "rows": 198,
+        "file": "pb_scans/2026-12-09.json"
       },
       "pb_weekly": {
-        "ok": false,
-        "error": "Command failed: /usr/bin/node /opt/wick-scanner/pb_scan.mjs 3 weekly"
+        "ok": true,
+        "date": "2026-12-09",
+        "scanned": 960,
+        "rows": 127,
+        "file": "pb_scans/2026-12-09-weekly.json"
       }
     }
   },

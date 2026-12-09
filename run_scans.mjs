@@ -160,6 +160,7 @@ for (const job of JOBS[mode]) {
 }
 
 // PB EMA 200 proximity scans (daily and weekly cloud) ride along with the daily run.
+bars.split.clear(); bars.all.clear(); cache.clear(); // free memory before the PB scans load their own data
 if (mode === 'daily') {
   for (const tf of ['daily', 'weekly']) {
     try {
