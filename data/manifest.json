@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T21:36:20.746Z",
+  "updatedAt": "2026-12-11T21:45:21.144Z",
   "scans": [
     "scans/2026-12-11.json",
     "scans/2026-12-10.json",
@@ -46,6 +46,7 @@
     "ob_scans/2026-12-03.json"
   ],
   "weekly_scans": [
+    "weekly_scans/2026-12-11.json",
     "weekly_scans/2026-12-04.json"
   ],
   "pb_scans": [
