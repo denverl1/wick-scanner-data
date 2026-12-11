@@ -2,57 +2,57 @@
   "daily": {
     "mode": "daily",
     "source": "alpaca",
-    "ranAt": "2026-12-10T21:35:18.129Z",
-    "nyDate": "2026-12-10",
+    "ranAt": "2026-12-11T21:35:18.442Z",
+    "nyDate": "2026-12-11",
     "results": {
       "scans": {
         "ok": true,
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "scanned": 955,
-        "file": "scans/2026-12-10.json",
+        "file": "scans/2026-12-11.json",
         "seconds": 6
       },
       "etf_scans": {
         "ok": true,
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "scanned": 18,
-        "file": "etf_scans/2026-12-10.json",
+        "file": "etf_scans/2026-12-11.json",
         "seconds": 0
       },
       "sid_scans": {
         "ok": true,
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "scanned": 20,
-        "file": "sid_scans/2026-12-10.json",
+        "file": "sid_scans/2026-12-11.json",
         "seconds": 0
       },
       "sean_scans": {
         "ok": true,
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "scanned": 950,
-        "file": "sean_scans/2026-12-10.json",
+        "file": "sean_scans/2026-12-11.json",
         "seconds": 9
       },
       "ob_scans": {
         "ok": true,
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "scanned": 950,
-        "file": "ob_scans/2026-12-10.json",
-        "seconds": 6
+        "file": "ob_scans/2026-12-11.json",
+        "seconds": 7
       },
       "pb_daily": {
         "ok": true,
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "scanned": 960,
-        "rows": 204,
-        "file": "pb_scans/2026-12-10.json"
+        "rows": 195,
+        "file": "pb_scans/2026-12-11.json"
       },
       "pb_weekly": {
         "ok": true,
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "scanned": 960,
-        "rows": 147,
-        "file": "pb_scans/2026-12-10-weekly.json"
+        "rows": 150,
+        "file": "pb_scans/2026-12-11-weekly.json"
       }
     }
   },
