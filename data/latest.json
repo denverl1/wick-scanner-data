@@ -2,57 +2,57 @@
   "daily": {
     "mode": "daily",
     "source": "alpaca",
-    "ranAt": "2026-12-14T21:35:17.811Z",
-    "nyDate": "2026-12-14",
+    "ranAt": "2026-12-15T21:35:27.004Z",
+    "nyDate": "2026-12-15",
     "results": {
       "scans": {
         "ok": true,
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "scanned": 955,
-        "file": "scans/2026-12-14.json",
+        "file": "scans/2026-12-15.json",
         "seconds": 6
       },
       "etf_scans": {
         "ok": true,
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "scanned": 18,
-        "file": "etf_scans/2026-12-14.json",
+        "file": "etf_scans/2026-12-15.json",
         "seconds": 0
       },
       "sid_scans": {
         "ok": true,
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "scanned": 20,
-        "file": "sid_scans/2026-12-14.json",
+        "file": "sid_scans/2026-12-15.json",
         "seconds": 0
       },
       "sean_scans": {
         "ok": true,
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "scanned": 950,
-        "file": "sean_scans/2026-12-14.json",
-        "seconds": 10
+        "file": "sean_scans/2026-12-15.json",
+        "seconds": 9
       },
       "ob_scans": {
         "ok": true,
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "scanned": 950,
-        "file": "ob_scans/2026-12-14.json",
-        "seconds": 7
+        "file": "ob_scans/2026-12-15.json",
+        "seconds": 6
       },
       "pb_daily": {
         "ok": true,
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "scanned": 960,
-        "rows": 200,
-        "file": "pb_scans/2026-12-14.json"
+        "rows": 198,
+        "file": "pb_scans/2026-12-15.json"
       },
       "pb_weekly": {
         "ok": true,
-        "date": "2026-12-14",
+        "date": "2026-12-15",
         "scanned": 960,
         "rows": 150,
-        "file": "pb_scans/2026-12-14-weekly.json"
+        "file": "pb_scans/2026-12-15-weekly.json"
       }
     }
   },
