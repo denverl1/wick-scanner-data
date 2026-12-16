@@ -2,57 +2,57 @@
   "daily": {
     "mode": "daily",
     "source": "alpaca",
-    "ranAt": "2026-12-15T21:35:27.004Z",
-    "nyDate": "2026-12-15",
+    "ranAt": "2026-12-16T21:35:23.482Z",
+    "nyDate": "2026-12-16",
     "results": {
       "scans": {
         "ok": true,
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scanned": 955,
-        "file": "scans/2026-12-15.json",
+        "file": "scans/2026-12-16.json",
         "seconds": 6
       },
       "etf_scans": {
         "ok": true,
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scanned": 18,
-        "file": "etf_scans/2026-12-15.json",
+        "file": "etf_scans/2026-12-16.json",
         "seconds": 0
       },
       "sid_scans": {
         "ok": true,
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scanned": 20,
-        "file": "sid_scans/2026-12-15.json",
+        "file": "sid_scans/2026-12-16.json",
         "seconds": 0
       },
       "sean_scans": {
         "ok": true,
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scanned": 950,
-        "file": "sean_scans/2026-12-15.json",
-        "seconds": 9
+        "file": "sean_scans/2026-12-16.json",
+        "seconds": 10
       },
       "ob_scans": {
         "ok": true,
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scanned": 950,
-        "file": "ob_scans/2026-12-15.json",
-        "seconds": 6
+        "file": "ob_scans/2026-12-16.json",
+        "seconds": 7
       },
       "pb_daily": {
         "ok": true,
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scanned": 960,
-        "rows": 198,
-        "file": "pb_scans/2026-12-15.json"
+        "rows": 203,
+        "file": "pb_scans/2026-12-16.json"
       },
       "pb_weekly": {
         "ok": true,
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "scanned": 960,
-        "rows": 150,
-        "file": "pb_scans/2026-12-15-weekly.json"
+        "rows": 154,
+        "file": "pb_scans/2026-12-16-weekly.json"
       }
     }
   },
