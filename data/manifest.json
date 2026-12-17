@@ -79,5 +79,8 @@
     "pb_scans/2026-12-10-weekly.json",
     "pb_scans/2026-12-09-weekly.json",
     "pb_scans/2026-12-08-weekly.json"
+  ],
+  "fundamentals": [
+    "fundamentals.json"
   ]
 }
