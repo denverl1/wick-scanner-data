@@ -77,10 +77,12 @@ function ttm(s, end) {
   return fyPrev.val + p.cur.val - p.prev.val;
 }
 
+const STALE_DAYS = 550; // ignore data whose latest period ended more than ~18 months ago
+const fresh = end => Date.now() - Date.parse(end) < STALE_DAYS * DAY;
 export function compute(facts) {
   const out = { rev_yoy: null, rev_period: null, fcf_ttm: null, ocf_ttm: null, capex_ttm: null, as_of: null, note: [] };
   const r = pick(facts, REV);
-  if (r) {
+  if (r && fresh(r.end)) {
     const p = ytdPair(r.s, r.end);
     if (p && p.prev && p.prev.val > 0) {
       out.rev_yoy = +((p.cur.val / p.prev.val - 1) * 100).toFixed(1);
@@ -89,7 +91,7 @@ export function compute(facts) {
     }
   }
   const o = pick(facts, OCF);
-  if (o) {
+  if (o && fresh(o.end)) {
     out.ocf_ttm = ttm(o.s, o.end);
     out.as_of = o.end;
     const c = pick(facts, CAPEX);
@@ -143,6 +145,13 @@ async function main() {
     if (!facts) { missing.push(t); continue; }
     const r = compute(facts.facts);
     if (r.fcf_ttm == null && r.rev_yoy == null) { missing.push(t); continue; }
+    // Banks, lenders, brokers and insurance carriers (SIC 6000-6399): operating cash flow includes lending and
+    // trading flows, so free cash flow isn't meaningful. Insurance brokers (64xx) and real estate (65xx, REITs) stay in.
+    const sub = await get(`https://data.sec.gov/submissions/CIK${c}.json`);
+    await sleep(150);
+    const sic = sub && sub.sic ? Number(sub.sic) : null;
+    if (sic) r.sic = sic;
+    if (sic >= 6000 && sic < 6400) { r.fcf_ok = null; r.pass = false; (r.note = r.note || []).push(`financial company (SIC ${sic}): FCF not meaningful`); }
     rows[t] = r;
     if (test.length) console.log(t, JSON.stringify(r));
   }

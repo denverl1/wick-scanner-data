@@ -174,6 +174,17 @@ if (mode === 'daily') {
   }
 }
 
+// Buffett scan (daily PB wick + below the 200-week EMA + fundamentals) rides along with the daily run.
+if (mode === 'daily' && fs.existsSync(path.join(DATA_DIR, 'fundamentals.json'))) {
+  try {
+    execFileSync(process.execPath, [path.join(HERE, 'buffett_scan.mjs')], { cwd: HERE, stdio: 'ignore', timeout: 15 * 60 * 1000, env: { ...process.env, DATA_DIR } });
+    const f = fs.readdirSync(path.join(DATA_DIR, 'buffett')).filter(x => x.endsWith('.json')).sort().pop();
+    const doc = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'buffett', f), 'utf8'));
+    summary.results.buffett = { ok: true, date: doc.date, scanned: doc.scanned, rows: doc.rows.length, file: 'buffett/' + f };
+  } catch (e) { summary.results.buffett = { ok: false, error: String(e.message || e).slice(0, 200) }; }
+  console.log('buffett', JSON.stringify(summary.results.buffett));
+}
+
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const latestPath = path.join(DATA_DIR, 'latest.json');
 let latest = {};
@@ -183,7 +194,7 @@ fs.writeFileSync(latestPath, JSON.stringify(latest, null, 2));
 
 // manifest.json: newest files per collection, which the Wick Scanner page loads.
 const manifest = { updatedAt: new Date().toISOString() };
-for (const c of ['scans', 'etf_scans', 'sid_scans', 'sean_scans', 'ob_scans', 'weekly_scans']) {
+for (const c of ['scans', 'etf_scans', 'sid_scans', 'sean_scans', 'ob_scans', 'weekly_scans', 'buffett']) {
   try { manifest[c] = fs.readdirSync(path.join(DATA_DIR, c)).filter(x => x.endsWith('.json')).sort().reverse().slice(0, 10).map(x => `${c}/${x}`); } catch { manifest[c] = []; }
 }
 try {
