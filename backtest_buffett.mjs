@@ -328,4 +328,7 @@ async function main() {
     catch (e) { console.error('git push failed:', e.message); process.exitCode = 1; }
   }
 }
-main().catch(e => { console.error('backtest failed:', e.message); process.exit(1); });
+export { bars, secFor, fundAt, get, toWeeksV, dayOf, weekKey, stats };
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  main().catch(e => { console.error('backtest failed:', e.message); process.exit(1); });
+}
