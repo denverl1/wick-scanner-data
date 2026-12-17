@@ -36,8 +36,7 @@ export function toWeeks(list) {
 //  hold:   no close back under the cloud bottom since the break
 //  run:    after the break it closed at least `minRun`% above the cloud top before pulling back
 //  retest: within the last `win` bars a candle's low came back to the cloud top (within `tol`%) and it closed above the top
-export function breakRetest(H, L, C, TOP, BOT, o) {
-  const n = C.length - 1;
+export function breakRetest(H, L, C, TOP, BOT, o, n = C.length - 1) {
   for (let b = n - 2; b >= Math.max(o.before + 1, n - o.look); b--) {
     if (!(C[b] > TOP[b] && C[b - 1] <= TOP[b - 1])) continue;
     let below = 0;
@@ -58,8 +57,8 @@ export function breakRetest(H, L, C, TOP, BOT, o) {
   }
   return null;
 }
-const DAILY = { look: 130, before: 60, minBelow: 20, minRun: 3, win: 5, tol: 1 };
-const WEEKLY = { look: 52, before: 26, minBelow: 8, minRun: 8, win: 2, tol: 2 };
+export const DAILY = { look: 130, before: 60, minBelow: 20, minRun: 3, win: 5, tol: 1 };
+export const WEEKLY = { look: 52, before: 26, minBelow: 8, minRun: 8, win: 2, tol: 2 };
 
 function plan(entry, stop, swingHigh) {
   const risk = entry - stop;
