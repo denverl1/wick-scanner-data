@@ -79,9 +79,23 @@ function ttm(s, end) {
 
 const STALE_DAYS = 550; // ignore data whose latest period ended more than ~18 months ago
 const fresh = end => Date.now() - Date.parse(end) < STALE_DAYS * DAY;
+// Revenue: several tags can be current at once (REITs report rental revenue plus small items like interest income),
+// so among tags reported within 100 days of the newest, take the one with the largest latest value.
+function pickRevenue(facts) {
+  const c = [];
+  for (const t of REV) {
+    const s = series(facts, t); if (!s.length) continue;
+    const end = s.reduce((m, x) => (x.end > m ? x.end : m), '');
+    const top = s.filter(x => x.end === end).sort((a, b) => b.dur - a.dur)[0];
+    c.push({ tag: t, s, end, val: Math.abs(top.val) / top.dur });
+  }
+  if (!c.length) return null;
+  const newest = c.reduce((m, x) => (x.end > m ? x.end : m), '');
+  return c.filter(x => days(x.end, newest) <= 100).sort((a, b) => b.val - a.val)[0];
+}
 export function compute(facts) {
   const out = { rev_yoy: null, rev_period: null, fcf_ttm: null, ocf_ttm: null, capex_ttm: null, as_of: null, note: [] };
-  const r = pick(facts, REV);
+  const r = pickRevenue(facts);
   if (r && fresh(r.end)) {
     const p = ytdPair(r.s, r.end);
     if (p && p.prev && p.prev.val > 0) {
@@ -101,6 +115,9 @@ export function compute(facts) {
     if (out.ocf_ttm != null) out.fcf_ttm = out.ocf_ttm - Math.abs(out.capex_ttm);
   }
   // No capex line (banks, insurers): operating cash flow there mixes in lending/trading flows, so FCF isn't meaningful.
+  // shares outstanding (cover page) for FCF yield = FCF / (shares x price), computed by the scans with the live price
+  const sh = facts?.dei?.EntityCommonStockSharesOutstanding?.units?.shares;
+  if (sh && sh.length) { const l = sh.reduce((m, x) => (x.end > m.end ? x : m)); if (fresh(l.end)) out.shares = l.val; }
   out.fcf_ok = out.fcf_ttm == null || out.note.length ? null : out.fcf_ttm > 0;
   out.rev_ok = out.rev_yoy == null ? null : out.rev_yoy > 0;
   out.pass = out.fcf_ok === true && out.rev_ok === true;

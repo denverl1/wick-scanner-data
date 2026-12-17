@@ -18,7 +18,7 @@ import { execFileSync } from 'node:child_process';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = process.env.DATA_DIR || path.join(HERE, 'data');
 const DRY = process.argv.includes('--dry');
-const LOOKBACK = 5, NEAR_ABOVE = 5;
+const LOOKBACK = 5, NEAR_ABOVE = 5, RECLAIM_MAX = 10; // reclaims more than 10% above the 200-week EMA are too extended
 const r2 = x => +x.toFixed(2);
 export const ema = (a, p) => { const k = 2 / (p + 1), o = [a[0]]; for (let i = 1; i < a.length; i++) o.push(a[i] * k + o[i - 1] * (1 - k)); return o; };
 const dayOf = x => new Date(new Date(x.t).getTime() + 12 * 3600e3).toISOString().slice(0, 10);
@@ -56,7 +56,7 @@ export function evaluate(t, daily, f) {
   for (let j = m; j >= m - 1; j--) if (W[j].l <= WT[j] && W[j].c > WT[j]) { wk = j; break; }
   let deepest = 0;
   if (wk >= 0) for (let j = Math.max(0, wk - 13); j < wk; j++) deepest = Math.min(deepest, (W[j].c - WB[j]) / WB[j] * 100);
-  const weeklyOk = wk >= 0 && deepest < 0;
+  const weeklyOk = wk >= 0 && deepest < 0 && distW <= RECLAIM_MAX;
   if (!dailyOk && !weeklyOk) return null;
   const tier = dailyOk ? (distW < 0 ? 'under' : 'on_deck') : 'reclaim';
   if (!dailyOk) { // score the weekly reclaim on how deep it had been and how fresh the weekly wick is
@@ -67,6 +67,7 @@ export function evaluate(t, daily, f) {
   const months = f.rev_period && f.rev_period.startsWith('FY') ? 12 : parseInt(f.rev_period) || 12;
   const revTTM = f.revenue ? f.revenue * 12 / months : null;
   const fcfMargin = revTTM ? f.fcf_ttm / revTTM * 100 : null;
+  const fcfYield = f.shares ? f.fcf_ttm / (f.shares * C[n]) * 100 : null;
   const disc = tier === 'reclaim' ? -deepest : Math.max(0, -distW);
   const sDisc = Math.min(disc, 30) / 30 * 30;
   const sRev = Math.max(0, Math.min(f.rev_yoy, 25)) / 25 * 25;
@@ -79,7 +80,7 @@ export function evaluate(t, daily, f) {
     close: r2(C[n]), date: dayOf(last), wick_date: dayOf(daily[wick]), wick_days_ago: ago, wick_low: r2(L[wick]),
     cloud_bot: r2(BOT[n]), cloud_top: r2(TOP[n]), w200: r2(w200), weekly_wick: wk >= 0 ? W[wk].k : null, was_below_pct: wk >= 0 ? r2(deepest) : null, w200_top: r2(WT[m]), dist_w200_pct: r2(distW),
     trend: ema(C, 50)[n] > BOT[n] ? 'up (50>200)' : 'down (50<200)',
-    rev_yoy: f.rev_yoy, rev_period: f.rev_period, fcf_ttm: f.fcf_ttm, fcf_margin_pct: fcfMargin == null ? null : r2(fcfMargin),
+    rev_yoy: f.rev_yoy, rev_period: f.rev_period, fcf_ttm: f.fcf_ttm, fcf_margin_pct: fcfMargin == null ? null : r2(fcfMargin), fcf_yield_pct: fcfYield == null ? null : r2(fcfYield),
     bars: { D: daily.slice(k).map(dayOf), O: O.slice(k).map(r2), H: H.slice(k).map(r2), L: L.slice(k).map(r2), C: C.slice(k).map(r2), T: TOP.slice(k).map(r2), B: BOT.slice(k).map(r2) },
   };
 }
