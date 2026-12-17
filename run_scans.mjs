@@ -190,6 +190,7 @@ try {
   const all = fs.readdirSync(path.join(DATA_DIR, 'pb_scans')).filter(x => x.endsWith('.json')).sort().reverse();
   manifest.pb_scans = [...all.filter(x => !x.endsWith('-weekly.json')).slice(0, 10), ...all.filter(x => x.endsWith('-weekly.json')).slice(0, 10)].map(x => `pb_scans/${x}`);
 } catch { manifest.pb_scans = []; }
+if (fs.existsSync(path.join(DATA_DIR, 'fundamentals.json'))) manifest.fundamentals = ['fundamentals.json']; // refreshed weekly by fundamentals.mjs
 fs.writeFileSync(path.join(DATA_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
 
 if (!noPush) {
