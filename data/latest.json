@@ -2,64 +2,64 @@
   "daily": {
     "mode": "daily",
     "source": "alpaca",
-    "ranAt": "2026-12-18T21:35:26.306Z",
-    "nyDate": "2026-12-18",
+    "ranAt": "2026-12-21T21:35:19.663Z",
+    "nyDate": "2026-12-21",
     "results": {
       "scans": {
         "ok": true,
-        "date": "2026-12-18",
+        "date": "2026-12-21",
         "scanned": 955,
-        "file": "scans/2026-12-18.json",
-        "seconds": 5
+        "file": "scans/2026-12-21.json",
+        "seconds": 6
       },
       "etf_scans": {
         "ok": true,
-        "date": "2026-12-18",
+        "date": "2026-12-21",
         "scanned": 18,
-        "file": "etf_scans/2026-12-18.json",
+        "file": "etf_scans/2026-12-21.json",
         "seconds": 0
       },
       "sid_scans": {
         "ok": true,
-        "date": "2026-12-18",
+        "date": "2026-12-21",
         "scanned": 20,
-        "file": "sid_scans/2026-12-18.json",
+        "file": "sid_scans/2026-12-21.json",
         "seconds": 0
       },
       "sean_scans": {
         "ok": true,
-        "date": "2026-12-18",
-        "scanned": 950,
-        "file": "sean_scans/2026-12-18.json",
-        "seconds": 10
+        "date": "2026-12-21",
+        "scanned": 951,
+        "file": "sean_scans/2026-12-21.json",
+        "seconds": 9
       },
       "ob_scans": {
         "ok": true,
-        "date": "2026-12-18",
-        "scanned": 950,
-        "file": "ob_scans/2026-12-18.json",
+        "date": "2026-12-21",
+        "scanned": 951,
+        "file": "ob_scans/2026-12-21.json",
         "seconds": 7
       },
       "pb_daily": {
         "ok": true,
-        "date": "2026-12-18",
+        "date": "2026-12-21",
         "scanned": 960,
-        "rows": 223,
-        "file": "pb_scans/2026-12-18.json"
+        "rows": 225,
+        "file": "pb_scans/2026-12-21.json"
       },
       "pb_weekly": {
         "ok": true,
-        "date": "2026-12-18",
+        "date": "2026-12-21",
         "scanned": 960,
-        "rows": 142,
-        "file": "pb_scans/2026-12-18-weekly.json"
+        "rows": 145,
+        "file": "pb_scans/2026-12-21-weekly.json"
       },
       "buffett": {
         "ok": true,
-        "date": "2026-12-18",
-        "scanned": 616,
-        "rows": 52,
-        "file": "buffett/2026-12-18.json"
+        "date": "2026-12-21",
+        "scanned": 615,
+        "rows": 55,
+        "file": "buffett/2026-12-21.json"
       }
     }
   },
