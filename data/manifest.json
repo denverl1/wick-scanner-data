@@ -1,6 +1,7 @@
 {
-  "updatedAt": "2026-12-23T21:37:06.733Z",
+  "updatedAt": "2026-12-24T21:36:46.993Z",
   "scans": [
+    "scans/2026-12-24.json",
     "scans/2026-12-23.json",
     "scans/2026-12-22.json",
     "scans/2026-12-21.json",
@@ -9,10 +10,10 @@
     "scans/2026-12-16.json",
     "scans/2026-12-15.json",
     "scans/2026-12-14.json",
-    "scans/2026-12-11.json",
-    "scans/2026-12-10.json"
+    "scans/2026-12-11.json"
   ],
   "etf_scans": [
+    "etf_scans/2026-12-24.json",
     "etf_scans/2026-12-23.json",
     "etf_scans/2026-12-22.json",
     "etf_scans/2026-12-21.json",
@@ -21,10 +22,10 @@
     "etf_scans/2026-12-16.json",
     "etf_scans/2026-12-15.json",
     "etf_scans/2026-12-14.json",
-    "etf_scans/2026-12-11.json",
-    "etf_scans/2026-12-10.json"
+    "etf_scans/2026-12-11.json"
   ],
   "sid_scans": [
+    "sid_scans/2026-12-24.json",
     "sid_scans/2026-12-23.json",
     "sid_scans/2026-12-22.json",
     "sid_scans/2026-12-21.json",
@@ -33,10 +34,10 @@
     "sid_scans/2026-12-16.json",
     "sid_scans/2026-12-15.json",
     "sid_scans/2026-12-14.json",
-    "sid_scans/2026-12-11.json",
-    "sid_scans/2026-12-10.json"
+    "sid_scans/2026-12-11.json"
   ],
   "sean_scans": [
+    "sean_scans/2026-12-24.json",
     "sean_scans/2026-12-23.json",
     "sean_scans/2026-12-22.json",
     "sean_scans/2026-12-21.json",
@@ -45,10 +46,10 @@
     "sean_scans/2026-12-16.json",
     "sean_scans/2026-12-15.json",
     "sean_scans/2026-12-14.json",
-    "sean_scans/2026-12-11.json",
-    "sean_scans/2026-12-10.json"
+    "sean_scans/2026-12-11.json"
   ],
   "ob_scans": [
+    "ob_scans/2026-12-24.json",
     "ob_scans/2026-12-23.json",
     "ob_scans/2026-12-22.json",
     "ob_scans/2026-12-21.json",
@@ -57,8 +58,7 @@
     "ob_scans/2026-12-16.json",
     "ob_scans/2026-12-15.json",
     "ob_scans/2026-12-14.json",
-    "ob_scans/2026-12-11.json",
-    "ob_scans/2026-12-10.json"
+    "ob_scans/2026-12-11.json"
   ],
   "weekly_scans": [
     "weekly_scans/2026-12-18.json",
@@ -66,6 +66,7 @@
     "weekly_scans/2026-12-04.json"
   ],
   "buffett": [
+    "buffett/2026-12-24.json",
     "buffett/2026-12-23.json",
     "buffett/2026-12-22.json",
     "buffett/2026-12-21.json",
@@ -73,6 +74,7 @@
     "buffett/2026-12-17.json"
   ],
   "pb_scans": [
+    "pb_scans/2026-12-24.json",
     "pb_scans/2026-12-23.json",
     "pb_scans/2026-12-22.json",
     "pb_scans/2026-12-21.json",
@@ -82,7 +84,7 @@
     "pb_scans/2026-12-15.json",
     "pb_scans/2026-12-14.json",
     "pb_scans/2026-12-11.json",
-    "pb_scans/2026-12-10.json",
+    "pb_scans/2026-12-24-weekly.json",
     "pb_scans/2026-12-23-weekly.json",
     "pb_scans/2026-12-22-weekly.json",
     "pb_scans/2026-12-21-weekly.json",
@@ -91,8 +93,7 @@
     "pb_scans/2026-12-16-weekly.json",
     "pb_scans/2026-12-15-weekly.json",
     "pb_scans/2026-12-14-weekly.json",
-    "pb_scans/2026-12-11-weekly.json",
-    "pb_scans/2026-12-10-weekly.json"
+    "pb_scans/2026-12-11-weekly.json"
   ],
   "fundamentals": [
     "fundamentals.json"
