@@ -2,8 +2,8 @@
   "daily": {
     "mode": "daily",
     "source": "alpaca",
-    "ranAt": "2026-12-24T21:35:19.791Z",
-    "nyDate": "2026-12-24",
+    "ranAt": "2026-12-25T21:35:22.557Z",
+    "nyDate": "2026-12-25",
     "results": {
       "scans": {
         "ok": true,
@@ -31,20 +31,20 @@
         "date": "2026-12-24",
         "scanned": 951,
         "file": "sean_scans/2026-12-24.json",
-        "seconds": 8
+        "seconds": 9
       },
       "ob_scans": {
         "ok": true,
         "date": "2026-12-24",
         "scanned": 951,
         "file": "ob_scans/2026-12-24.json",
-        "seconds": 5
+        "seconds": 6
       },
       "pb_daily": {
         "ok": true,
         "date": "2026-12-24",
         "scanned": 960,
-        "rows": 227,
+        "rows": 228,
         "file": "pb_scans/2026-12-24.json"
       },
       "pb_weekly": {
