@@ -66,15 +66,15 @@
   "weekly": {
     "mode": "weekly",
     "source": "alpaca",
-    "ranAt": "2026-12-18T21:45:28.585Z",
-    "nyDate": "2026-12-18",
+    "ranAt": "2026-12-25T21:45:30.097Z",
+    "nyDate": "2026-12-25",
     "results": {
       "weekly_scans": {
         "ok": true,
-        "date": "2026-12-18",
+        "date": "2026-12-24",
         "scanned": 955,
-        "file": "weekly_scans/2026-12-18.json",
-        "seconds": 6
+        "file": "weekly_scans/2026-12-24.json",
+        "seconds": 5
       }
     }
   }
